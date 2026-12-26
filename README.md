@@ -18,11 +18,27 @@ Key Features
 
 `pip install asrp`
 
+### Try text scoring from this checkout
+
+For the examples below, run `python -m pip install editdistance` from the
+repository root. No microphone, model, Whisper or GPU is needed. Speech
+classes load their dependencies when requested. Import `asrp` or individual
+names for text-only work.
+
+```python
+import asrp
+
+print(asrp.cer("甲乙丙", "甲丙"))              # 1 / 3, one deletion
+print(asrp.wer("a b c", "a x c"))             # 1 / 3, one substitution
+ref, hyp = ["甲乙", "丙"], ["甲丁", "丙"]
+print(asrp.chunked_cer(ref, hyp, chunk_size=1))  # 1 / 3 across both lines
+```
+
 ## Preprocess
 
 ASRP offers an easy-to-use set of functions to preprocess ASR text data.   
-The input data is a dictionary with the key 'sentence', and the output is the preprocessed text.     
-You can either use the fun_en function or use dynamic loading. Here's how to use it:
+Each normalizer receives a dictionary with a `sentence` field and returns the
+updated dictionary. Select the function directly or look it up by language code.
 
 ```python
 import asrp
@@ -49,7 +65,17 @@ preprocessor(batch_data)
 
 ASRP provides functions to evaluate the output quality of ASR systems using     
 the Word Error Rate (WER) and Character Error Rate (CER) metrics.   
-Here's how to use it:
+Pass a string for one utterance or equally long iterables of strings. Edits
+are counted within each pair. The denominator is the total number of
+reference units. If all references are empty the result is the insertion
+count, including zero when both sides are silent.
+
+- `cer` and `wer` lowercase both sides. The `chunked_` variants retain case.
+- CER counts characters including spaces. WER splits on whitespace. Use
+  CER for unsegmented Chinese or provide tokenized, space-separated words.
+- `chunk_size` is a positive number of utterance pairs per batch. Changing
+  it leaves the corpus result unchanged. The functions return ratios, so
+  multiply by 100 once to display percentages.
 
 ```python
 import asrp

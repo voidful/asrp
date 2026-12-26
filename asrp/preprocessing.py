@@ -24,7 +24,7 @@ def fun_as(batch):
 
 
 def fun_br(batch):
-    chars_to_ignore_regex = '[\\,\,\?\.\!\;\:\"\“\%\”\�\(\)\/\«\»\½\…]'
+    chars_to_ignore_regex = '[\\,\\,\\?\\.\\!\\;\\:"\\“\\%\\”\\�\\(\\)\\/\\«\\»\\½\\…]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower() + " "
     batch["sentence"] = re.sub("ʼ", "'", batch["sentence"])
@@ -34,13 +34,13 @@ def fun_br(batch):
 
 
 def fun_ca(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\;\:\"\“]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\;\\:"\\“]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_cnh(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\‘\”\�\/]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\\”\\�\\/]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
@@ -82,7 +82,7 @@ def fun_de(batch):
 
 
 def fun_dv(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\‘\”\�\،\.\؟\!\'\"\–\’]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\\”\\�\\،\\.\\؟\\!\'"\\–\\’]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
@@ -113,7 +113,7 @@ def fun_eo(batch):
 
 def fun_es(batch):
     # remove_special_characters
-    chars_to_ignore_regex = '[\,\¿\?\.\¡\!\-\;\:\"\“\%\‘\”\￼\…\’\ː\'\‹\›\`\´\®\—\→]'
+    chars_to_ignore_regex = '[\\,\\¿\\?\\.\\¡\\!\\-\\;\\:"\\“\\%\\‘\\”\\￼\\…\\’\\ː\'\\‹\\›\\`\\´\\®\\—\\→]'
     chars_to_ignore_pattern = re.compile(chars_to_ignore_regex)
     batch["sentence"] = chars_to_ignore_pattern.sub('', batch["sentence"]).lower() + " "
     # replace_diacritics
@@ -145,7 +145,7 @@ def fun_et(batch):
 
 
 def fun_eu(batch):
-    chars_to_ignore_regex = '[\,\¿\?\.\¡\!\-\;\:\"\“\%\‘\”\￼\…\’\ː\'\‹\›\`\´\®\—\→]'
+    chars_to_ignore_regex = '[\\,\\¿\\?\\.\\¡\\!\\-\\;\\:"\\“\\%\\‘\\”\\￼\\…\\’\\ː\'\\‹\\›\\`\\´\\®\\—\\→]'
     chars_to_ignore_pattern = re.compile(chars_to_ignore_regex)
     batch["sentence"] = chars_to_ignore_pattern.sub('', batch["sentence"]).lower() + " "
     return batch
@@ -198,31 +198,31 @@ def fun_fa(batch):
 
 
 def fun_fi(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\‘\”\�\'\...\…\–\é]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\\”\\�\'\\...\\…\\–\\é]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_fr(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\‘\”\�]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\\”\\�]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_fy_NL(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\'\“\%\‘\”]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\'\\“\\%\\‘\\”]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_ga_IE(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\‘\”\�\’\–\(\)]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\\”\\�\\’\\–\\(\\)]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_hi(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\‘\”\�\।]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\\”\\�\\।]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"])
     return batch
 
@@ -243,20 +243,20 @@ def fun_hu(batch):
 
 
 def fun_ia(batch):
-    chars_to_ignore_regex = '[\.\,\!\?\-\"\:\;\'\“\”]'
+    chars_to_ignore_regex = '[\\.\\,\\!\\?\\-"\\:\\;\'\\“\\”]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_id(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\‘\'\”\�]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\'\\”\\�]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_it(batch):
     chars_to_remove = [",", "?", ".", "!", "-", ";", ":", '""', "%", '"', "�", 'ʿ', '“', '”', '(', '=', '`', '_', '+',
-                       '«', '<', '>', '~', '…', '«', '»', '–', '\[', '\]', '°', '̇', '´', 'ʾ', '„', '̇', '̇', '̇',
+                       '«', '<', '>', '~', '…', '«', '»', '–', '\\[', '\\]', '°', '̇', '´', 'ʾ', '„', '̇', '̇', '̇',
                        '¡']  # All extra characters
 
     chars_to_remove_regex = f'[{"".join(chars_to_remove)}]'
@@ -358,7 +358,7 @@ def fun_ky(batch):
 
 def fun_lg(batch):
     import unidecode
-    chars_to_ignore_regex = '[\[\],?.!;:%"“”(){}‟ˮʺ″«»/…‽�–]'
+    chars_to_ignore_regex = '[\\[\\],?.!;:%"“”(){}‟ˮʺ″«»/…‽�–]'
     batch["sentence"] = re.sub(r'(\w)[‘’´`](\w)', r"\1'\2", batch["sentence"])
     batch["sentence"] = re.sub(chars_to_ignore_regex, "", batch["sentence"]).lower().strip()
     batch["sentence"] = re.sub(r"(-|' | '|  +)", " ", batch["sentence"])
@@ -367,7 +367,7 @@ def fun_lg(batch):
 
 
 def fun_lt(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\‘\”\�]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\\”\\�]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
@@ -399,25 +399,25 @@ def fun_mt(batch):
 
 
 def fun_nl(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\'\“\%\‘\”]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\'\\“\\%\\‘\\”]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_or(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\‘\”\�\–\…\'\_\’\।\|]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\\”\\�\\–\\…\'\\_\\’\\।\\|]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_pa_IN(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\‘\”\�\’\–\(\)]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\\”\\�\\’\\–\\(\\)]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_pl(batch):
-    chars_to_ignore_regex = '[\—\…\,\?\.\!\-\;\:\"\“\„\%\‘\”\�\«\»\'\’]'
+    chars_to_ignore_regex = '[\\—\\…\\,\\?\\.\\!\\-\\;\\:"\\“\\„\\%\\‘\\”\\�\\«\\»\'\\’]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
@@ -438,7 +438,7 @@ def fun_rm_sursilv(batch):
 
 
 def fun_rm_vallader(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\”\„\–\…\«\»]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\”\\„\\–\\…\\«\\»]'
     batch["sentence"] = re.sub('’ ', ' ', batch["sentence"])
     batch["sentence"] = re.sub(' ‘', ' ', batch["sentence"])
     batch["sentence"] = re.sub('’|‘', '\'', batch["sentence"])
@@ -495,19 +495,19 @@ def fun_sv_SE(batch):
 
 
 def fun_ta(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\“\%\‘\”\�\’\–\(\)]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\\”\\�\\’\\–\\(\\)]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_th(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\:\"\â€œ]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\\:"\\â€œ]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
 
 def fun_tr(batch):
-    chars_to_ignore_regex = '[\,\?\.\!\-\;\'\:\"\“\%\‘\”\�]'
+    chars_to_ignore_regex = '[\\,\\?\\.\\!\\-\\;\'\\:"\\“\\%\\‘\\”\\�]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
@@ -539,7 +539,7 @@ def fun_uk(batch):
 
 
 def fun_vi(batch):
-    chars_to_ignore_regex = '[\\\+\@\ǀ\,\?\.\!\-\;\:\"\“\%\‘\”\�]'
+    chars_to_ignore_regex = '[\\\\+\\@\\ǀ\\,\\?\\.\\!\\-\\;\\:"\\“\\%\\‘\\”\\�]'
     batch["sentence"] = re.sub(chars_to_ignore_regex, '', batch["sentence"]).lower()
     return batch
 
