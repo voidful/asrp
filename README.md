@@ -70,6 +70,24 @@ are counted within each pair. The denominator is the total number of
 reference units. If all references are empty the result is the insertion
 count, including zero when both sides are silent.
 
+### Comparing older evaluation runs
+
+Earlier `chunked_cer` passed individual characters through a word metric.
+Whitespace could disappear from its denominator. For the two lines below,
+the old implementation with jiwer 4.0.0 returned 3/13. Counting the two
+reference spaces gives 3/15. Recompute earlier predictions with the same
+scorer and text normalization before comparing runs. A fixed correction
+factor will not work for different texts.
+
+```python
+import asrp
+
+ref = ["red cat", "blue car"]
+hyp = ["red dog", "blue car"]
+assert asrp.chunked_cer(ref, hyp) == 3/15
+assert asrp.chunked_wer(ref, hyp) == 1/4
+```
+
 - `cer` and `wer` lowercase both sides. The `chunked_` variants retain case.
 - CER counts characters including spaces. WER splits on whitespace. Use
   CER for unsegmented Chinese or provide tokenized, space-separated words.

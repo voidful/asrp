@@ -6,6 +6,14 @@ import asrp
 
 
 class ErrorRateTest(unittest.TestCase):
+    def test_reference_spaces_are_counted_in_chunked_cer(self):
+        targets = ["red cat", "blue car"]
+        preds = ["red dog", "blue car"]
+        for step in (None, 1, 2):
+            self.assertEqual(asrp.chunked_cer(targets, preds, step), 3 / 15)
+            self.assertEqual(asrp.chunked_wer(targets, preds, step), 1 / 4)
+        self.assertEqual(asrp.cer(targets, preds), 3 / 15)
+
     def test_single_strings(self):
         self.assertEqual(asrp.cer("abc", "ab"), 1 / 3)
         self.assertEqual(asrp.wer("red green blue", "red blue"), 1 / 3)
