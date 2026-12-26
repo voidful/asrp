@@ -116,9 +116,17 @@ nlp2.download_file(
     'https://huggingface.co/voidful/mhubert-base/resolve/main/mhubert_base_vp_en_es_fr_it3_L11_km1000.bin', './')
 hc = asrp.HubertCode("voidful/mhubert-base", './mhubert_base_vp_en_es_fr_it3_L11_km1000.bin', 11,
                      chunk_sec=30,
-                     worker=20)
-hc('voice file path')
+                     worker=0, batch=1)
+result = hc("speech.wav")
+print(result["code"][:10])
 ```
+
+Pass one file path or one mono waveform via `input_values=` for a single
+result dictionary. A batch returns a list when it has more than one item.
+Use audio sampled at 16 kHz for direct waveform inputs. With
+`return_diff=True`, distances use direct Euclidean differences to keep
+exact matches at zero. Recompute cached codes if you previously saw
+nonfinite distances.
 
 ## Discrete Unit to speech
 

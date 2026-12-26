@@ -2,6 +2,7 @@ import gc
 from collections import defaultdict
 from functools import partial
 from itertools import groupby
+from os import PathLike
 
 import joblib
 import numpy as np
@@ -51,15 +52,12 @@ class HubertCode(object):
         self.km_model = joblib.load(km_path)
         self.km_layer = km_layer
         self.C_np = self.km_model.cluster_centers_.transpose()
-        self.Cnorm_np = (self.C_np ** 2).sum(0, keepdims=True)
         self.worker = worker
         self.return_diff = return_diff
         self.device = 'cuda' if torch.cuda.is_available() else 'cpu'
         self.C = torch.from_numpy(self.C_np)
-        self.Cnorm = torch.from_numpy(self.Cnorm_np)
         if torch.cuda.is_available():
             self.C = self.C.cuda()
-            self.Cnorm = self.Cnorm.cuda()
             self.model = self.model.cuda()
         self.max_batch = batch if batch else self.get_max_batch()
 
@@ -84,11 +82,14 @@ class HubertCode(object):
         if feat_norm:
             m = nn.BatchNorm1d(feature.shape[-1], affine=False).to(self.device)
             feature = m(feature)
-        dist = torch.sqrt(
-            feature.pow(2).sum(1, keepdim=True)
-            - 2 * torch.matmul(feature, self.C)
-            + self.Cnorm
+        # Expanding squared norms loses precision close to a center. In
+        # float32 a negative radicand can make topk skip the nearest code.
+        dist = torch.cdist(
+            feature.float(), self.C.T.float(), p=2,
+            compute_mode="donot_use_mm_for_euclid_dist",
         )
+        if not torch.isfinite(dist).all():
+            raise ValueError("expected finite features and cluster distances")
         min_dist = torch.topk(dist.detach().cpu(), top_k, dim=-1, largest=False)
         pred_ind_array = min_dist.indices.cpu().numpy()
         pred_values_array = min_dist.values.cpu().numpy()
@@ -113,7 +114,7 @@ class HubertCode(object):
                     self.var_list.append(np.var(v_row))
                     for k, v in zip(i_row, v_row):
                         norm_len_rate = (len(code_output) / len([k for k, _ in groupby(tokens + [k])]))
-                        norm_dist_rate = np.var(v_row) / v
+                        norm_dist_rate = np.var(v_row) / max(v, np.finfo(v_row.dtype).eps)
                         candidate = [tokens + [k], score + norm_len_rate * norm_dist_rate]
                         all_candidates.append(candidate)
                 ordered = sorted(all_candidates, key=lambda tup: tup[1], reverse=True)
@@ -131,14 +132,18 @@ class HubertCode(object):
             if input_values is None:
                 input_values = []
 
+            if isinstance(filepaths, (str, PathLike)):
+                filepaths = [filepaths]
+            if isinstance(input_values, torch.Tensor):
+                if input_values.ndim == 1:
+                    input_values = [input_values]
+                elif input_values.ndim != 2:
+                    raise ValueError("expected a waveform or a batch of waveforms")
             if len(filepaths) == 0 and len(input_values) == 0:
                 raise ValueError("Both 'filepaths' and 'input_values' are empty. Provide at least one of them.")
 
             is_single_input = (len(filepaths) == 1 and len(input_values) == 0) or (
                     len(filepaths) == 0 and len(input_values) == 1)
-
-            if isinstance(input_values, torch.Tensor):
-                input_values = [input_values]
 
             if len(filepaths) > 0:
                 class SpeechDataset(Dataset):
@@ -174,7 +179,7 @@ class HubertCode(object):
                 dataset = SpeechDataset(filepaths, input_values, self.processor, self.sampling_rate)
                 dataloader = DataLoader(dataset=dataset, batch_size=self.max_batch,
                                         shuffle=False,
-                                        num_workers=self.worker,
+                                        num_workers=0 if is_single_input else self.worker,
                                         collate_fn=dataloader_collate)
                 process_data_batches = iter(dataloader)
             else:
