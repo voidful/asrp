@@ -14,6 +14,8 @@ Key Features
 - [LiveASR tool for real-time speech recognition](#liveasr---huggingfaces-model)
 - [Speaker Embedding Extraction (x-vector/d-vector)](#speaker-embedding-extraction---x-vector)
 
+[Examples](example) · [Python package](setup.py) · [Dependencies](requirements.txt) · [Tests](tests)
+
 ## install
 
 `pip install asrp`
